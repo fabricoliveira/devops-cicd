@@ -14,3 +14,40 @@ jobs:
       
       - name: Mostrar Mensagem
         run: echo "Olá, este é o meu primeiro workflow de DevOps!"
+
+      - name: Build Aplicacao
+        run: echo "Construindo a aplicação..."
+
+  dev:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Fase de Desenvolvimento
+        run: echo "Executando deploy no ambiente de desenvolvimento"
+
+  dev-qa:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Fase de Testes e Qualidade
+        run: echo "Executar os testes de qualidade"
+
+  homologacao:
+    runs-on: ubuntu-latest
+    needs: [dev, dev-qa]
+      # - dev
+      # - qa
+
+    steps:
+      - name: Fase de Homologação
+        run: echo "Executando deploy no ambiente de homologação"
+
+  producao:
+    runs-on: ubuntu-latest
+    needs: homologacao
+
+    steps:
+      - name: Fase de Produção
+        run: echo "Executando deploy no ambiente de produção"
