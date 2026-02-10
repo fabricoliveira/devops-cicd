@@ -1,0 +1,16 @@
+name: DevOps Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+      
+      - name: Mostrar Mensagem
+        run: echo "Olá, este é o meu primeiro workflow de DevOps!"
